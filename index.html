@@ -21,13 +21,14 @@ h2{font-size:20px;line-height:1.35;margin:0}.note{color:var(--muted);line-height
 section{margin-top:38px}section>h2{font-size:28px;margin-bottom:12px}.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.how div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;line-height:1.7;color:var(--muted)}.how b{color:var(--text)}
 footer{max-width:1120px;margin:auto;padding:0 20px 44px;color:var(--muted);line-height:1.8;font-size:13px}.empty{display:none;text-align:center;color:var(--muted);padding:42px}
 @media(max-width:560px){header{padding-top:28px}.controls{position:static}.now{font-size:27px}}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{cursor:pointer;color:var(--cyan);white-space:nowrap;background:#10182e}tr:hover td{background:#1a2342}.stars{color:var(--yellow);white-space:nowrap}
 </style>
 </head>
 <body>
 <header>
   <span class="badge">2026年12月12日 時点のまとめ</span>
   <h1>GAME SALE<br><span>RADAR</span></h1>
-  <p class="lead">SwitchとPS5のセールを、<b>終了日・割引率・価格</b>でサッと見比べられるページです。気になるソフトは「気になる」に保存して、あとで公式ストアで最終確認してください。</p>
+  <p class="lead">SwitchとPS5のセールを、<b>終了日・割引率・価格</b>でサッと見比べられるページです。メーカー・ジャンル・人気度・概要でも探せます。気になるソフトは保存して、あとで公式ストアで最終確認してください。</p>
   <div class="meta">
     <div class="pill">Switch注目 <b>最大90%OFF</b></div>
     <div class="pill">PS5歳末感謝セール <b>12月21日まで</b></div>
@@ -52,6 +53,10 @@ footer{max-width:1120px;margin:auto;padding:0 20px 44px;color:var(--muted);line-
         <option value="3000">3,000円以下</option>
         <option value="7000">7,000円以下</option>
       </select>
+      <select id="maker"><option value="">メーカー：すべて</option></select>
+      <select id="genre"><option value="">ジャンル：すべて</option></select>
+      <select id="mindisc"><option value="0">割引：すべて</option><option value="50">50%OFF以上</option><option value="70">70%OFF以上</option><option value="85">85%OFF以上</option></select>
+      <button class="btn" id="viewBtn">表で見る</button>
       <select id="sort">
         <option value="until">終了が近い順</option>
         <option value="off">割引率が高い順</option>
@@ -60,7 +65,7 @@ footer{max-width:1120px;margin:auto;padding:0 20px 44px;color:var(--muted);line-
     </div>
   </div>
 
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid"></div><div id="tableWrap" style="display:none;overflow-x:auto;margin-top:20px"></div>
   <p class="empty" id="empty">条件に合うセールがありません。検索や予算をゆるめてみてください。</p>
 
   <section>
@@ -73,39 +78,19 @@ footer{max-width:1120px;margin:auto;padding:0 20px 44px;color:var(--muted);line-
   </section>
 </main>
 <footer>
-  価格・割引率・終了日は2026年12月12日時点で確認できた公開情報のまとめです。変更される場合があるため、購入前に必ず公式ストアで最新情報を確認してください。<br>
+  人気度は知名度をもとにした編集部目安（★5段階）です。価格・割引率・終了日は2026年12月12日時点で確認できた公開情報のまとめです。変更される場合があるため、購入前に必ず公式ストアで最新情報を確認してください。<br>
   参考：<a href="https://nantoka-game.com/nintendo-eshop-december-sale-2026/">ニンテンドーeショップ12月セールまとめ</a>／
   <a href="https://note.com/oshige_benricho/n/n5e6318dcb6ca">PS Store歳末感謝セールまとめ</a>／
   <a href="https://totoneko.net/20261211-5">THE GAME AWARDSセール一覧</a>
 </footer>
 <script>
 const items=[
-{p:"switch",t:"スーパーロボット大戦Y",now:6980,was:9790,off:28,until:"2026-12-13",note:"バンダイナムコ系。終了が近いので最優先で確認。"},
-{p:"switch",t:"Tales of ARISE - Beyond the Dawn Premium Edition",now:6980,was:9900,off:29,until:"2026-12-13",note:"本編＋大型追加シナリオ等のセット。Switch 2 / Switch対象。"},
-{p:"switch",t:"パイルアップ！ボックス・バイ・ボックス",now:387,was:1760,off:78,until:"2026-12-16",note:"ワンコイン以下の高割引。軽く遊ぶ用に。"},
-{p:"switch",t:"トリガー・ウィッチ",now:640,was:1600,off:60,until:"2026-12-17",note:"1,000円以下で拾いやすいインディー枠。"},
-{p:"switch",t:"クロステイルズ",now:1500,was:3000,off:50,until:"2026-12-20",note:"半額。年末にじっくり遊ぶ候補。"},
-{p:"switch",t:"METRO QUESTER",now:1100,was:2200,off:50,until:"2026-12-20",note:"半額のダンジョン探索系。"},
-{p:"switch",t:"ピクロスS",now:400,was:800,off:50,until:"2026-12-26",note:"400円。残高消化にも強い定番パズル。"},
-{p:"switch",t:"ピクロスS KONAMI ANTIQUES edition",now:1440,was:null,off:null,until:"2026-12-26",note:"初セール。コナミ作品モチーフのパズル。"},
-{p:"switch",t:"Cronos: The New Dawn（Switch 2）",now:3975,was:7950,off:50,until:"2026-12-27",note:"Switch 2向け。半額は見逃しにくい。"},
-{p:"switch",t:"Sherlock Holmes The Awakened",now:580,was:5800,off:90,until:"2026-12-29",note:"90%OFF。推理アドベンチャーを安く試せる。"},
-{p:"switch",t:"シャーロック・ホームズ：罪と罰",now:474,was:3650,off:87,until:"2026-12-29",note:"500円以下。ホームズ系をまとめて拾える。"},
-{p:"switch",t:"Jet Kave Adventure",now:150,was:1500,off:90,until:"2026-12-29",note:"150円。とにかく安い枠。"},
-{p:"switch",t:"Achilles: Legends Untold",now:554,was:3699,off:85,until:"2026-12-29",note:"85%OFF。アクション好き向け。"},
-{p:"switch",t:"モンスターハンターワイルズ（Switch 2）",now:3742,was:4990,off:25,until:"2027-01-07",note:"早期購入特別価格。Switch 2専用なので機種確認を。"},
-{p:"ps5",t:"FINAL FANTASY VII REBIRTH Digital Deluxe Edition",now:1221,was:null,off:85,until:"2026-12-14",note:"THE GAME AWARDSセール。85%OFF表示は要公式確認。"},
-{p:"ps5",t:"BIOHAZARD 7 Gold Edition & VILLAGE Gold Edition バンドル",now:1977,was:null,off:67,until:"2026-12-14",note:"2作セットで2,000円以下。"},
-{p:"ps5",t:"BIOHAZARD 7 resident evil Gold Edition",now:997,was:null,off:75,until:"2026-12-14",note:"1,000円以下。ホラー入門にも。"},
-{p:"ps5",t:"ARMORED CORE VI FIRES OF RUBICON",now:4345,was:null,off:50,until:"2026-12-14",note:"半額。フロム系アクション。"},
-{p:"ps5",t:"Fallout 76",now:990,was:4950,off:80,until:"2026-12-21",note:"歳末感謝セール。1,000円以下。"},
-{p:"ps5",t:"ホグワーツ・レガシー デジタルデラックスエディション",now:1097,was:10978,off:90,until:"2026-12-21",note:"90%OFF表示。エディション内容を公式で確認。"},
-{p:"ps5",t:"ペルソナ5 ザ・ロイヤル",now:2303,was:7678,off:70,until:"2026-12-21",note:"70%OFF。長く遊べるRPGの定番候補。"},
-{p:"ps5",t:"Starfield Premium Edition",now:4235,was:null,off:50,until:"2026-12-21",note:"前回セールより下がったとされる枠。"},
-{p:"ps5",t:"Marvel's Spider-Man 2 デジタルデラックスエディション",now:4990,was:9980,off:50,until:"2026-12-21",note:"半額。PS5らしい大作アクション。"},
-{p:"ps5",t:"KINGDOM HEARTS Collection [I～III]",now:6600,was:11000,off:40,until:"2026-12-21",note:"初セール。3作合本で1作あたり2,200円換算。"}
+{p:"switch",t:"スーパーロボット大戦Y",now:6980,was:9790,off:28,until:"2026-12-13",note:"バンダイナムコ系。終了が近いので最優先で確認。",maker:"バンダイナムコ",genre:"シミュレーションRPG",pop:4,desc:"歴代ロボット作品が集結するターン制シミュレーション。"},{p:"switch",t:"Tales of ARISE - Beyond the Dawn Premium Edition",now:6980,was:9900,off:29,until:"2026-12-13",note:"本編＋大型追加シナリオ等のセット。Switch 2 / Switch対象。",maker:"バンダイナムコ",genre:"アクションRPG",pop:4,desc:"爽快な連携アクションと王道ストーリーのテイルズ最新系。"},{p:"switch",t:"パイルアップ！ボックス・バイ・ボックス",now:387,was:1760,off:78,until:"2026-12-16",note:"ワンコイン以下の高割引。軽く遊ぶ用に。",maker:"HandyGames",genre:"パズル/協力",pop:2,desc:"箱を積んで進む、ゆるく遊べる協力パズル。"},{p:"switch",t:"トリガー・ウィッチ",now:640,was:1600,off:60,until:"2026-12-17",note:"1,000円以下で拾いやすいインディー枠。",maker:"Rainbite",genre:"アクション",pop:2,desc:"魔法と銃を切り替える見下ろしアクション。"},{p:"switch",t:"クロステイルズ",now:1500,was:3000,off:50,until:"2026-12-20",note:"半額。年末にじっくり遊ぶ候補。",maker:"ケムコ",genre:"シミュレーションRPG",pop:3,desc:"獣人と人間の対立を描くタクティクスRPG。"},{p:"switch",t:"METRO QUESTER",now:1100,was:2200,off:50,until:"2026-12-20",note:"半額のダンジョン探索系。",maker:"ケムコ",genre:"ダンジョンRPG",pop:3,desc:"地下鉄ダンジョンを探索するハクスラ寄りRPG。"},{p:"switch",t:"ピクロスS",now:400,was:800,off:50,until:"2026-12-26",note:"400円。残高消化にも強い定番パズル。",maker:"ジュピター",genre:"パズル",pop:4,desc:"数字を頼りに絵を完成させる定番ロジックパズル。"},{p:"switch",t:"ピクロスS KONAMI ANTIQUES edition",now:1440,was:null,off:null,until:"2026-12-26",note:"初セール。コナミ作品モチーフのパズル。",maker:"ジュピター",genre:"パズル",pop:3,desc:"コナミ名作モチーフのピクロス。"},{p:"switch",t:"Cronos: The New Dawn（Switch 2）",now:3975,was:7950,off:50,until:"2026-12-27",note:"Switch 2向け。半額は見逃しにくい。",maker:"Bloober Team",genre:"ホラーアクション",pop:3,desc:"時間移動を絡めたサバイバルホラー。"},{p:"switch",t:"Sherlock Holmes The Awakened",now:580,was:5800,off:90,until:"2026-12-29",note:"90%OFF。推理アドベンチャーを安く試せる。",maker:"Frogwares",genre:"推理ADV",pop:3,desc:"ホームズとクトゥルフ神話が交わる推理アドベンチャー。"},{p:"switch",t:"シャーロック・ホームズ：罪と罰",now:474,was:3650,off:87,until:"2026-12-29",note:"500円以下。ホームズ系をまとめて拾える。",maker:"Frogwares",genre:"推理ADV",pop:3,desc:"道徳的選択も問われるホームズ推理ADV。"},{p:"switch",t:"Jet Kave Adventure",now:150,was:1500,off:90,until:"2026-12-29",note:"150円。とにかく安い枠。",maker:"7Levels",genre:"アクション",pop:2,desc:"原始人を操作する横スクロールアクション。"},{p:"switch",t:"Achilles: Legends Untold",now:554,was:3699,off:85,until:"2026-12-29",note:"85%OFF。アクション好き向け。",maker:"Dark Point Games",genre:"アクションRPG",pop:3,desc:"ギリシャ神話モチーフのソウルライク寄りアクション。"},{p:"switch",t:"モンスターハンターワイルズ（Switch 2）",now:3742,was:4990,off:25,until:"2027-01-07",note:"早期購入特別価格。Switch 2専用なので機種確認を。",maker:"カプコン",genre:"ハンティングアクション",pop:5,desc:"大型モンスターを狩る人気シリーズ最新作。"},{p:"ps5",t:"FINAL FANTASY VII REBIRTH Digital Deluxe Edition",now:1221,was:null,off:85,until:"2026-12-14",note:"THE GAME AWARDSセール。85%OFF表示は要公式確認。",maker:"スクウェア・エニックス",genre:"アクションRPG",pop:5,desc:"FFVIIリメイク第2作。広大な世界を旅する大作RPG。"},{p:"ps5",t:"BIOHAZARD 7 Gold Edition & VILLAGE Gold Edition バンドル",now:1977,was:null,off:67,until:"2026-12-14",note:"2作セットで2,000円以下。",maker:"カプコン",genre:"ホラー",pop:5,desc:"バイオ7とヴィレッジのゴールド版セット。"},{p:"ps5",t:"BIOHAZARD 7 resident evil Gold Edition",now:997,was:null,off:75,until:"2026-12-14",note:"1,000円以下。ホラー入門にも。",maker:"カプコン",genre:"ホラー",pop:5,desc:"一人称視点で原点回帰したサバイバルホラー。"},{p:"ps5",t:"ARMORED CORE VI FIRES OF RUBICON",now:4345,was:null,off:50,until:"2026-12-14",note:"半額。フロム系アクション。",maker:"フロム・ソフトウェア",genre:"メカアクション",pop:5,desc:"高速メカアクション。カスタマイズの自由度が高い。"},{p:"ps5",t:"Fallout 76",now:990,was:4950,off:80,until:"2026-12-21",note:"歳末感謝セール。1,000円以下。",maker:"Bethesda",genre:"オンラインRPG",pop:4,desc:"終末世界を協力探索するオンラインFallout。"},{p:"ps5",t:"ホグワーツ・レガシー デジタルデラックスエディション",now:1097,was:10978,off:90,until:"2026-12-21",note:"90%OFF表示。エディション内容を公式で確認。",maker:"Warner Bros. Games",genre:"アクションRPG",pop:5,desc:"ホグワーツで学ぶ魔法世界オープンワールド。"},{p:"ps5",t:"ペルソナ5 ザ・ロイヤル",now:2303,was:7678,off:70,until:"2026-12-21",note:"70%OFF。長く遊べるRPGの定番候補。",maker:"アトラス",genre:"RPG",pop:5,desc:"怪盗団として日常とダンジョンを行き来する名作RPG。"},{p:"ps5",t:"Starfield Premium Edition",now:4235,was:null,off:50,until:"2026-12-21",note:"前回セールより下がったとされる枠。",maker:"Bethesda",genre:"SF RPG",pop:4,desc:"宇宙を舞台にしたオープンワールドRPG。"},{p:"ps5",t:"Marvel's Spider-Man 2 デジタルデラックスエディション",now:4990,was:9980,off:50,until:"2026-12-21",note:"半額。PS5らしい大作アクション。",maker:"Insomniac Games",genre:"アクション",pop:5,desc:"ニューヨークを飛び回る大作ヒーローアクション。"},{p:"ps5",t:"KINGDOM HEARTS Collection [I～III]",now:6600,was:11000,off:40,until:"2026-12-21",note:"初セール。3作合本で1作あたり2,200円換算。",maker:"スクウェア・エニックス",genre:"アクションRPG",pop:5,desc:"ディズニーとFFが交わる人気シリーズ合本。"}
 ];
-let platform="all";
+let platform="all",view="card";
+[...new Set(items.map(x=>x.maker))].sort().forEach(m=>maker.insertAdjacentHTML("beforeend",`<option>${m}</option>`));
+[...new Set(items.map(x=>x.genre))].sort().forEach(g=>genre.insertAdjacentHTML("beforeend",`<option>${g}</option>`));
+viewBtn.onclick=()=>{view=view==="card"?"table":"card";viewBtn.textContent=view==="card"?"表で見る":"カードで見る";render()};
 const favs=new Set(JSON.parse(localStorage.getItem("saleFavs")||"[]"));
 const grid=document.getElementById("grid"),empty=document.getElementById("empty");
 const yen=n=>n.toLocaleString("ja-JP")+"円";
@@ -114,11 +99,14 @@ function render(){
  const q=document.getElementById("q").value.trim().toLowerCase();
  const budget=+document.getElementById("budget").value;
  const sort=document.getElementById("sort").value;
- let list=items.filter(x=>(platform==="all"||x.p===platform||(platform==="fav"&&favs.has(x.t)))&&x.now<=budget&&x.t.toLowerCase().includes(q));
+ let list=items.filter(x=>(platform==="all"||x.p===platform||(platform==="fav"&&favs.has(x.t)))&&x.now<=budget&&(!maker.value||x.maker===maker.value)&&(!genre.value||x.genre===genre.value)&&(x.off||0)>=+mindisc.value&&(x.t+x.maker+x.genre+x.desc).toLowerCase().includes(q));
  list.sort((a,b)=>sort==="off"?(b.off||0)-(a.off||0):sort==="price"?a.now-b.now:a.until.localeCompare(b.until));
+ grid.style.display=view==="card"?"grid":"none";tableWrap.style.display=view==="table"?"block":"none";
+ if(view==="table"){tableWrap.innerHTML=`<table><thead><tr><th data-k="t">タイトル</th><th data-k="p">機種</th><th data-k="maker">メーカー</th><th data-k="genre">ジャンル</th><th data-k="pop">人気</th><th data-k="off">割引</th><th data-k="now">価格</th><th data-k="until">終了</th><th>概要</th></tr></thead><tbody>${list.map(x=>`<tr><td><b>${x.t}</b></td><td>${x.p==="switch"?"Switch":"PS5"}</td><td>${x.maker}</td><td>${x.genre}</td><td class="stars">${"★".repeat(x.pop)}${"☆".repeat(5-x.pop)}</td><td><b style="color:var(--yellow)">${x.off?x.off+"%OFF":"-"}</b></td><td><b>${yen(x.now)}</b>${x.was?`<br><span class="was">${yen(x.was)}</span>`:""}</td><td>${x.until.slice(5).replace("-","/")}</td><td style="color:var(--muted)">${x.desc}</td></tr>`).join("")}</tbody></table>`;
+ document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;items.sort((a,b)=>typeof a[k]==="number"?(b[k]||0)-(a[k]||0):String(a[k]).localeCompare(String(b[k]),"ja"));document.getElementById("sort").value="until";render()});}
  grid.innerHTML=list.map(x=>{const d=daysLeft(x.until);return `<article class="card">
   <div class="top"><span class="platform ${x.p}">${x.p==="switch"?"SWITCH":"PS5"}</span><span class="off">${x.off?x.off+"%OFF":"SALE"}</span></div>
-  <h2>${x.t}</h2><p class="note">${x.note}</p>
+  <h2>${x.t}</h2><p class="note">${x.desc}<br><span style="color:var(--cyan)">${x.maker}／${x.genre}／人気 ${"★".repeat(x.pop)}${"☆".repeat(5-x.pop)}</span><br>${x.note}</p>
   <div class="price"><span class="now">${yen(x.now)}</span>${x.was?`<span class="was">${yen(x.was)}</span>`:""}</div>
   <div class="until ${d<=2?"soon":""}">${x.until.slice(5).replace("-","/")}まで${d>=0?`（あと${d}日）`:"（終了）"}</div>
   <button class="fav ${favs.has(x.t)?"on":""}" data-t="${x.t}">${favs.has(x.t)?"★ 気になる済み":"☆ 気になる"}</button>
@@ -127,7 +115,7 @@ function render(){
  document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>{const t=b.dataset.t;favs.has(t)?favs.delete(t):favs.add(t);localStorage.setItem("saleFavs",JSON.stringify([...favs]));render()});
 }
 document.getElementById("platforms").addEventListener("click",e=>{if(!e.target.dataset.platform)return;platform=e.target.dataset.platform;document.querySelectorAll("#platforms .btn").forEach(b=>b.classList.toggle("active",b===e.target));render()});
-["q","budget","sort"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+["q","budget","sort","maker","genre","mindisc"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 render();
 </script>
 </body>
